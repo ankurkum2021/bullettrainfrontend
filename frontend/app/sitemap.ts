@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { allExploreStationSlugs } from "@/data/explore";
+import { mahsrExploreStationSlugs } from "@/data/explore";
 import { INDEXABLE_ROUTES } from "@/lib/indexable-routes";
 import { stationExplorePath } from "@/lib/explore-path";
 import { SITE_URL } from "@/lib/site";
@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  const explorePages = allExploreStationSlugs().map((slug) => ({
+  const explorePages = mahsrExploreStationSlugs().map((slug) => ({
     url: `${SITE_URL}${stationExplorePath(slug)}`,
     lastModified: now,
     changeFrequency: "weekly" as const,

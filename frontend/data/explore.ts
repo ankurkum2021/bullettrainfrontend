@@ -156,6 +156,12 @@ export function allExploreStationSlugs(): string[] {
   return [...slugs];
 }
 
+/** MAHSR stops only — use for sitemap and primary indexing. */
+export function mahsrExploreStationSlugs(): string[] {
+  const corridor = EXPLORE_CORRIDORS.find((c) => c.id === "mahsr");
+  return corridor?.stations.map((s) => s.slug) ?? [];
+}
+
 export function exploreStationBySlug(slug: string): ExploreStationContext | null {
   for (const corridor of EXPLORE_CORRIDORS) {
     const station = corridor.stations.find((s) => s.slug === slug);

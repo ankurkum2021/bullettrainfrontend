@@ -25,10 +25,13 @@ export async function generateMetadata({ params }: PageProps) {
   const title = `Explore ${label}`;
   const description = `${profile.lead} ${ctx.station.development.headline}`.trim();
 
+  const indexable = ctx.corridor.id === "mahsr";
+
   return pageMetadata({
     title,
     description,
     path: stationExplorePath(slug),
+    noIndex: !indexable,
     keywords: [
       title,
       `things near ${ctx.station.name} bullet train station`,
